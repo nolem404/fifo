@@ -1,20 +1,26 @@
-function fifoPageReplacement() {
-    const pages = [1, 3, 0, 3, 5, 6, 3];
-    const capacity = 3;
-    const frames = [];
-    let pageFaults = 0;
+function fifo(pages, capacity) {
+  let frames = [];
+  let pageFaults = 0;
+  let pointer = 0;
+  let step = 1;
 
-    for (let i = 0; i < pages.length; i++) {
-        const page = pages[i];
-        if (!frames.includes(page)) {
-            if (frames.length === capacity) frames.shift();
-            frames.push(page);
-            pageFaults++;
-        }
-        console.log(`Step ${i + 1}: Frames = [${frames.join(", ")}]`);
+  for (let page of pages) {
+    if (!frames.includes(page)) {
+      if (frames.length < capacity) {
+        frames.push(page);
+      } else {
+        frames[pointer] = page;
+        pointer = (pointer + 1) % capacity;
+      }
+      pageFaults++;
     }
+    console.log(`Step ${step++}: Frames = [${frames.join(", ")}]`);
+  }
 
-    console.log(`\nTotal Page Faults: ${pageFaults}`);
+  console.log(`Total Page Faults = ${pageFaults}`);
 }
 
-fifoPageReplacement();
+ const pages = [1, 3, 0, 3, 5, 6, 3];
+const capacity = 3;
+
+fifo(pages, capacity);
